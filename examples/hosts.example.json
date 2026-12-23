@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "callback_mode": "sidecar",
+  "hosts": {
+    "primary": {
+      "ssh_target": "${REMOTE_AGY_SSH_TARGET}",
+      "remote_data_dir": "~/.gemini/antigravity",
+      "default_project_id": "${REMOTE_AGY_PROJECT_ID}",
+      "default_environment_id": null,
+      "default_model": "gemini-4-hydrogen-low",
+      "allowed_project_ids": ["${REMOTE_AGY_PROJECT_ID}"],
+      "poll_interval_seconds": 10,
+      "timeout_seconds": 3600,
+      "ssh_options": {
+        "ConnectTimeout": 10,
+        "ServerAliveInterval": 15,
+        "ServerAliveCountMax": 3
+      }
+    },
+    "secondary": {
+      "ssh_target": "${REMOTE_AGY_SECOND_TARGET}",
+      "allowed_project_ids": ["${REMOTE_AGY_SECOND_PROJECT}"],
+      "default_project_id": "${REMOTE_AGY_SECOND_PROJECT}",
+      "default_model": "gemini-hydrogen",
+      "default_effort": "low",
+      "allowed_model_ids": ["gemini-4-hydrogen-low", "gemini-4-hydrogen-high"]
+    }
+  }
+}

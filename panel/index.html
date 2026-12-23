@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>远程委派</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><svg viewBox="0 0 24 24"><path d="M9 5H4v15h15v-5M10 14 20 4M12 4h8v8"/></svg></div>
+<h1>远程委派</h1>
+<button type="button" id="reload" title="刷新当前页面" aria-label="刷新当前页面"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
+</header>
+<nav aria-label="远程委派">
+<button id="composeTab" aria-pressed="true">派发任务</button>
+<button id="tasksTab" aria-pressed="false">任务列表</button>
+</nav>
+<div id="tasks" hidden>
+<div class="head"><small id="counts" role="status"></small><button id="sync" hidden>补全旧标题</button></div>
+<div id="records"></div>
+<div id="pages" class="head"><button id="prev">上一页</button><small id="page"></small><button id="next">下一页</button></div>
+</div>
+<div id="detail" hidden>
+<button id="back">‹ 返回任务列表</button>
+<div id="viewer" role="status"></div>
+</div>
+<div id="compose">
+<section>
+<div class="head"><h2>远端执行</h2><span id="connection" role="status">加载中…</span></div>
+<div class="grid">
+<div class="routeField">
+<label for="host">SSH 主机</label>
+<div class="picker">
+<input id="host" role="combobox" aria-autocomplete="list" aria-controls="hostList" aria-expanded="false"
+ placeholder="选择或搜索主机" autocomplete="off" spellcheck="false" disabled>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+<div class="suggestions" hidden>
+<div id="hostList" role="listbox" aria-label="SSH 主机列表"></div>
+<div role="status" hidden></div>
+</div>
+</div>
+</div>
+<div class="routeField">
+<label for="project">远程项目</label>
+<div class="picker">
+<input id="project" role="combobox" aria-autocomplete="list" aria-controls="projectList" aria-expanded="false"
+ placeholder="请先选择主机" autocomplete="off" spellcheck="false" disabled>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+<div class="suggestions" hidden>
+<div id="projectList" role="listbox" aria-label="远程项目列表"></div>
+<div role="status" hidden></div>
+</div>
+</div>
+</div>
+<label>模型<select id="model" disabled></select></label>
+<label>思考强度<select id="effort" disabled></select></label>
+</div>
+<div id="permission" hidden><small id="scope"></small><button id="allow">授权此项目</button></div>
+</section>
+<section>
+<label><span>任务标题 <small>选填</small></span><input type="text" id="title" maxlength="160" placeholder="留空时使用任务首行" autocomplete="off"></label>
+<label><span class="head">任务内容<small id="counter">0 / 65536</small></span><textarea id="prompt" rows="5" maxlength="65536" placeholder="描述要执行的任务、限制和希望收到的结果…" required></textarea></label>
+</section>
+<section>
+<h2>回执发送到</h2>
+<div class="modes" role="group" aria-label="本机接收方式">
+<button type="button" data-mode="current" aria-pressed="true">当前会话</button>
+<button type="button" data-mode="existing" aria-pressed="false">已有会话</button>
+<button type="button" data-mode="new" aria-pressed="false">新建会话</button>
+</div>
+<div id="currentBox" class="current"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/></svg><span id="currentTitle">本机当前会话</span></div>
+<div id="existingBox" hidden>
+<label for="search">本机会话</label>
+<div class="picker">
+<input id="search" type="text" role="combobox" aria-autocomplete="list" aria-controls="history"
+ aria-expanded="false" placeholder="选择或搜索本机会话" autocomplete="off" spellcheck="false">
+<div id="chosen" hidden></div>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+<div id="suggestions" class="suggestions" hidden>
+<div id="history" role="listbox" aria-label="本机会话列表"></div>
+<div id="pickerStatus" role="status" hidden></div>
+</div>
+</div>
+</div>
+<div id="newBox" hidden>
+<label>本机项目<select id="localProject"></select></label>
+<label><span>本机会话名称 <small>选填</small></span><input id="localTitle" maxlength="160" placeholder="默认使用「远程回执 · 任务标题」"></label>
+<small>发送时将用 Hydrogen Low 初始化收件会话，以便自动领取回执。</small>
+</div>
+</section>
+<div id="notice" role="status" hidden></div>
+<footer><button id="send" type="button" disabled><svg viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4 19-6ZM10 13 21 3"/></svg><span>发送任务</span></button></footer>
+</div>
+</main>
+<script>/* APP */</script>
+</body>
+</html>

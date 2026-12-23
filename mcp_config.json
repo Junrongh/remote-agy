@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hub": {
+      "command": "python",
+      "args": ["-IB", "${PLUGIN_ROOT}/scripts/mcp_server.py"]
+    }
+  }
+}

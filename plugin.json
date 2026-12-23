@@ -1,0 +1,5 @@
+{
+  "name": "remote-agy",
+  "logo": "assets/logo.svg",
+  "description": "Delegate to an SSH Hub via structured MCP tools. A local Sidecar notifies the original conversation."
+}

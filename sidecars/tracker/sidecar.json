@@ -1,0 +1,7 @@
+{
+  "display_name": "Remote AGY tracker",
+  "description": "Monitor registered SSH jobs and notify the original local conversation.",
+  "command": "python",
+  "args": ["-IB", "../../scripts/remote_agy.py", "watch"],
+  "restart_policy": "always"
+}
