@@ -4,6 +4,8 @@
 
 **Offload tasks from your local Antigravity chat to a remote Linux dev box—and get concise results delivered right back to the conversation you choose.**
 
+**[Download the v1.4.0 installer](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip)** · [SHA-256 checksums](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt) · [Latest release](https://github.com/Junrongh/remote-agy/releases/latest)
+
 ## Why Remote AGY?
 
 If you plan, debug, or write docs in Antigravity on your laptop while your actual repo, toolchain, GPUs, or test suite live on a remote Linux machine, you know the drill: switch windows, re-explain the context, wait for the run to finish, dig through hundreds of lines of terminal output, and copy-paste the takeaway back into your original chat. Juggling two or three tasks at once makes it even messier.
@@ -60,15 +62,28 @@ No open public ports and no reverse connections back to your laptop:
 
 ### Option 1: One-Prompt Install via Antigravity (Recommended)
 
-Paste this into your local Antigravity chat (replace `<REPO_URL>` with the repository URL):
+Copy the whole prompt into your local Antigravity chat. No edits are needed.
 
 ```text
-Install the remote-agy plugin for me: download the latest release (or clone the repo) from <REPO_URL>, run `python -IB install.py` (use `python3` on macOS/Linux) and `--check` from the directory containing install.py, then summarize the check output and how to enable it in Antigravity.
+Please install Remote AGY on this computer from https://github.com/Junrongh/remote-agy
+
+1. Open https://github.com/Junrongh/remote-agy/releases/latest
+   Download the installer ZIP and SHA256SUMS.txt from the same release.
+   If v1.4.0 is still the latest release, use these direct links.
+   https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip
+   https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt
+2. Verify the ZIP's SHA-256 against the entry for its exact filename. Extract only if it matches.
+3. In the directory containing install.py and plugin.json, run these commands in order.
+   python -IB install.py
+   python -IB install.py --check
+   On macOS or Linux use python3 for both. If already installed, keep the existing version and explain how to upgrade.
+4. Report the verification and installation results and how to enable the plugin in Antigravity.
+   Do not connect to SSH hosts or dispatch tasks.
 ```
 
 ### Option 2: Manual Install
 
-Download and extract `remote-agy-<version>.zip` from Releases (the source archive also ships with the prebuilt panel), then run from the directory containing `install.py` and `plugin.json`. Only the Python standard library is required—no Node.js, pip, or elevated privileges needed:
+Download [remote-agy-1.4.0.zip](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip). Verify its SHA-256 against the matching filename in [SHA256SUMS.txt](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt), then extract it. Run the commands below from the directory containing `install.py` and `plugin.json`. The installer uses the Python standard library and requires no Node.js, pip or elevated privileges.
 
 ```sh
 # Windows (PowerShell)

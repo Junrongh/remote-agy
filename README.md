@@ -4,6 +4,8 @@
 
 **在本机 Antigravity 对话里直接给远端 Linux 开发机派活，跑完自动把结果送回你指定的对话。**
 
+**[下载 v1.4.0 安装包](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip)** · [SHA-256 校验文件](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt) · [查看最新 Release](https://github.com/Junrongh/remote-agy/releases/latest)
+
 ## 解决什么痛点？
 
 很多人的开发日常都有点割裂：本地电脑开着 Antigravity 理思路、看需求、写方案，但真正能跑编译、单测、依赖或 GPU 的环境全在远端 Linux 服务器上。
@@ -66,17 +68,28 @@
 
 ## 快速安装
 
-### 方式一：发给 Antigravity 一句话自动装（推荐）
+### 方式一 · 复制提示词让 Antigravity 安装（推荐）
 
-直接把下面这段话发给本机 Antigravity（把 `<REPO_URL>` 换成仓库地址）：
+复制下面整段内容，直接发给本机 Antigravity，无需修改。
 
 ```text
-帮我安装 remote-agy 插件：从 <REPO_URL> 下载最新 Release（或克隆仓库），进入包含 install.py 的目录运行 `python -IB install.py`（macOS/Linux 用 `python3`）和 `--check` 检查本地环境，最后告诉我检查结果和启用步骤。
+请在本机安装 Remote AGY 插件，仓库为 https://github.com/Junrongh/remote-agy
+
+1. 打开 https://github.com/Junrongh/remote-agy/releases/latest
+   下载同一版本的安装包和 SHA256SUMS.txt。若最新版为 v1.4.0，可直接下载以下两个文件。
+   https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip
+   https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt
+2. 核对安装包文件名对应的 SHA-256，只有校验通过后才解压。
+3. 进入包含 install.py 和 plugin.json 的目录，依次运行
+   python -IB install.py
+   python -IB install.py --check
+   macOS 或 Linux 上两条命令都用 python3。若已有安装，请保留原版本并告诉我如何升级。
+4. 告诉我校验和安装结果，以及如何在 Antigravity 里启用插件。无需连接 SSH 主机或派发任务。
 ```
 
 ### 方式二：手动安装
 
-去 Release 页面下载 `remote-agy-版本号.zip` 并解压（GitHub 源码包也已内置预构建面板），进入包含 `install.py` 和 `plugin.json` 的目录执行安装。脚本只用 Python 标准库，不需要 Node.js、pip 或管理员权限：
+下载 [remote-agy-1.4.0.zip](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip)，与 [SHA256SUMS.txt](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt) 中同名文件的 SHA-256 核对一致后解压。进入包含 `install.py` 和 `plugin.json` 的目录运行安装命令。脚本只用 Python 标准库，无需 Node.js、pip 或管理员权限。
 
 **Windows (PowerShell)**
 
