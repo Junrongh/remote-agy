@@ -4,7 +4,7 @@
 
 **Offload tasks from your local Antigravity chat to a remote Linux dev box—and get concise results delivered right back to the conversation you choose.**
 
-**[Download the v1.4.0 installer](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip)** · [SHA-256 checksums](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt) · [Latest release](https://github.com/Junrongh/remote-agy/releases/latest)
+**[Download the v1.4.1 installer](https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/remote-agy-1.4.1.zip)** · [SHA-256 checksums](https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/SHA256SUMS.txt) · [Latest release](https://github.com/Junrongh/remote-agy/releases/latest)
 
 ## Why Remote AGY?
 
@@ -69,9 +69,9 @@ Please install Remote AGY on this computer from https://github.com/Junrongh/remo
 
 1. Open https://github.com/Junrongh/remote-agy/releases/latest
    Download the installer ZIP and SHA256SUMS.txt from the same release.
-   If v1.4.0 is still the latest release, use these direct links.
-   https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip
-   https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt
+   If v1.4.1 is still the latest release, use these direct links.
+   https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/remote-agy-1.4.1.zip
+   https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/SHA256SUMS.txt
 2. Verify the ZIP's SHA-256 against the entry for its exact filename. Extract only if it matches.
 3. In the directory containing install.py and plugin.json, run these commands in order.
    python -IB install.py
@@ -83,7 +83,7 @@ Please install Remote AGY on this computer from https://github.com/Junrongh/remo
 
 ### Option 2: Manual Install
 
-Download [remote-agy-1.4.0.zip](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip). Verify its SHA-256 against the matching filename in [SHA256SUMS.txt](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt), then extract it. Run the commands below from the directory containing `install.py` and `plugin.json`. The installer uses the Python standard library and requires no Node.js, pip or elevated privileges.
+Download [remote-agy-1.4.1.zip](https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/remote-agy-1.4.1.zip). Verify its SHA-256 against the matching filename in [SHA256SUMS.txt](https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/SHA256SUMS.txt), then extract it. Run the commands below from the directory containing `install.py` and `plugin.json`. The installer uses the Python standard library and requires no Node.js, pip or elevated privileges.
 
 ```sh
 # Windows (PowerShell)

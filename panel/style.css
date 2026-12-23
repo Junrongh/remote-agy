@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
-:root{color-scheme:light;--fg:var(--color-text-primary,#202630);--dim:var(--color-text-secondary,#606977);--line:var(--color-border-primary,#d9dfe6);--bg:var(--color-background-primary,#fff);--muted:var(--color-background-secondary,#f0f3f7);--accent:#215fce;--good:#09765e;--bad:#ab371f}
-:root[data-theme=dark]{color-scheme:dark;--accent:#8bbaff;--good:#60d8af;--bad:#ff998a;--fg:var(--color-text-primary,#ecedf2);--line:var(--color-border-primary,#424750);--bg:var(--color-background-primary,#1e2025);--dim:var(--color-text-secondary,#b1bac8);--muted:var(--color-background-secondary,#292c33)}
+:root{color-scheme:light;--base:#fff;--fg:var(--color-text-primary,#202630);--dim:var(--color-text-secondary,#606977);--line:var(--color-border-primary,#d9dfe6);--bg:var(--color-background-primary,var(--base));--muted:var(--color-background-secondary,#f0f3f7);--accent:#215fce;--good:#09765e;--bad:#ab371f}
+:root[data-theme=dark]{color-scheme:dark;--base:#1e2025;--accent:#8bbaff;--good:#60d8af;--bad:#ff998a;--fg:var(--color-text-primary,#ecedf2);--line:var(--color-border-primary,#424750);--dim:var(--color-text-secondary,#b1bac8);--muted:var(--color-background-secondary,#292c33)}
 body{background:var(--bg);color:var(--fg);font:13px/1.5 var(--font-sans,system-ui,"Microsoft YaHei",sans-serif);margin:0}
 main{margin:auto;max-width:660px;padding:16px 18px 0}
 header,.head,.current,button,.logo{display:flex;align-items:center;gap:9px}
@@ -43,14 +43,17 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid c
 .picker input{padding-right:34px}
 .picker>svg{position:absolute;right:10px;top:10px;pointer-events:none;color:var(--dim)}
 .picker input[aria-expanded=true]~svg{transform:rotate(180deg)}
-.suggestions{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 5px);overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 22px #0002;border-radius:10px;padding:4px}
+/* Composite the host's potentially transparent background over a solid menu surface. */
+.suggestions{background-color:var(--base);background-image:linear-gradient(var(--bg),var(--bg))}
+.suggestions{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 5px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);box-shadow:0 6px 22px #0002;border-radius:10px;padding:4px}
 .suggestions.above{top:auto;bottom:calc(100% + 5px)}
 .suggestions [role=option],#chosen{color:var(--dim);line-height:1.5;overflow-wrap:anywhere}
 .suggestions [role=option]{padding:8px;border-radius:6px;cursor:pointer}
 .suggestions [role=option]:hover{background:var(--muted)}
 .suggestions [role=option].active,.suggestions [aria-selected=true]{background:color-mix(in srgb,var(--accent) 11%,var(--bg))}
 .suggestions [role=option].active{outline:1px solid var(--accent);outline-offset:-1px}
-#chosen{pointer-events:none;position:absolute;inset:1px 32px 1px 9px;background:var(--bg);line-height:35px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chosen{pointer-events:none;position:absolute;inset:1px 32px 1px 9px;line-height:35px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#search:not(:focus):has(+ #chosen:not([hidden])){color:transparent}
 #search:focus+#chosen{display:none}
 .suggestions [role=status]{padding:9px;color:var(--dim);font-size:12px}
 .conversationName{color:var(--title)}

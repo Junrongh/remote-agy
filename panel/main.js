@@ -1,7 +1,7 @@
 import { App,applyDocumentTheme,applyHostStyleVariables } from '@modelcontextprotocol/ext-apps';
 import {taskViews} from './tasks.js';
 import {conversationPicker,routePicker} from './conversation-picker.js';
-const app = new App({name:'Remote AGY',version:'1.4.0'},{},{autoResize:true});
+const app = new App({name:'Remote AGY',version:'1.4.1'},{},{autoResize:true});
 const $ = id => document.getElementById(id);
 const buttons = [...document.querySelectorAll('[data-mode]')];
 const levels={none:'无',low:'低',medium:'中',high:'高',xhigh:'超高',max:'最高'};

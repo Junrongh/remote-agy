@@ -4,7 +4,7 @@
 
 **在本机 Antigravity 对话里直接给远端 Linux 开发机派活，跑完自动把结果送回你指定的对话。**
 
-**[下载 v1.4.0 安装包](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip)** · [SHA-256 校验文件](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt) · [查看最新 Release](https://github.com/Junrongh/remote-agy/releases/latest)
+**[下载 v1.4.1 安装包](https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/remote-agy-1.4.1.zip)** · [SHA-256 校验文件](https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/SHA256SUMS.txt) · [查看最新 Release](https://github.com/Junrongh/remote-agy/releases/latest)
 
 ## 解决什么痛点？
 
@@ -76,9 +76,9 @@
 请在本机安装 Remote AGY 插件，仓库为 https://github.com/Junrongh/remote-agy
 
 1. 打开 https://github.com/Junrongh/remote-agy/releases/latest
-   下载同一版本的安装包和 SHA256SUMS.txt。若最新版为 v1.4.0，可直接下载以下两个文件。
-   https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip
-   https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt
+   下载同一版本的安装包和 SHA256SUMS.txt。若最新版为 v1.4.1，可直接下载以下两个文件。
+   https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/remote-agy-1.4.1.zip
+   https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/SHA256SUMS.txt
 2. 核对安装包文件名对应的 SHA-256，只有校验通过后才解压。
 3. 进入包含 install.py 和 plugin.json 的目录，依次运行
    python -IB install.py
@@ -89,7 +89,7 @@
 
 ### 方式二：手动安装
 
-下载 [remote-agy-1.4.0.zip](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/remote-agy-1.4.0.zip)，与 [SHA256SUMS.txt](https://github.com/Junrongh/remote-agy/releases/download/v1.4.0/SHA256SUMS.txt) 中同名文件的 SHA-256 核对一致后解压。进入包含 `install.py` 和 `plugin.json` 的目录运行安装命令。脚本只用 Python 标准库，无需 Node.js、pip 或管理员权限。
+下载 [remote-agy-1.4.1.zip](https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/remote-agy-1.4.1.zip)，与 [SHA256SUMS.txt](https://github.com/Junrongh/remote-agy/releases/download/v1.4.1/SHA256SUMS.txt) 中同名文件的 SHA-256 核对一致后解压。进入包含 `install.py` 和 `plugin.json` 的目录运行安装命令。脚本只用 Python 标准库，无需 Node.js、pip 或管理员权限。
 
 **Windows (PowerShell)**
 

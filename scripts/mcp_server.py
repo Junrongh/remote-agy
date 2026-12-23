@@ -181,7 +181,7 @@ class Session:
             version = params.get('protocolVersion')
             result = dict(protocolVersion=version if version in VERSIONS else VERSIONS[0],
                           capabilities={'tools':{'listChanged':False},'resources':{}},
-                          serverInfo={'name':'remote-agy','version':'1.4.0'})
+                          serverInfo={'name':'remote-agy','version':'1.4.1'})
             self.initialized = True
         elif method == 'ping':
             result = {}
